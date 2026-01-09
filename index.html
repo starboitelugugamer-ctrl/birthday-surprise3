@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💖</title>
+
+<style>
+body{
+    margin:0;
+    text-align:center;
+    font-family:'Segoe UI',Arial;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    overflow:hidden;
+    padding-top:40px;
+}
+
+/* Title */
+h1{
+    animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+/* Button */
+button{
+    font-size:20px;
+    padding:14px 36px;
+    background:linear-gradient(45deg,#ff3366,#ff6f91);
+    color:#fff;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+    margin-top:20px;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+.hidden{display:none}
+
+/* Message */
+#message{
+    font-size:28px;
+    margin-top:30px;
+    opacity:0;
+    transform:scale(.6);
+    transition:.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+#message.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* Envelope */
+.envelope{
+    width:280px;
+    height:180px;
+    background:#ff5e78;
+    margin:40px auto;
+    position:relative;
+    border-radius:8px;
+    cursor:pointer;
+    display:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    z-index:1; /* BELOW LETTER */
+}
+.envelope::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:#ff8096;
+    clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);
+    z-index:1;
+}
+
+/* Flap */
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#ff3d5e;
+    clip-path:polygon(0 0,50% 50%,100% 0);
+    transform-origin:top;
+    transition:.9s;
+    z-index:3;
+}
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* Wax Seal */
+.wax{
+    position:absolute;
+    bottom:28px;
+    left:50%;
+    transform:translateX(-50%);
+    width:52px;
+    height:52px;
+    background:radial-gradient(circle,#ff4d6d,#b3002d);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 4px 10px rgba(0,0,0,.5);
+    z-index:4;
+    transition:.6s;
+}
+.envelope.open .wax{
+    transform:translateX(-50%) scale(0);
+    opacity:0;
+}
+
+/* Click text */
+.open-text{
+    position:absolute;
+    bottom:6px;
+    width:100%;
+    color:white;
+    font-size:14px;
+    letter-spacing:.5px;
+    animation:blink 1.4s infinite;
+    z-index:4;
+}
+@keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:.5;}
+}
+
+/* Letter */
+.letter{
+    position:absolute;
+    top:25px;
+    left:12px;
+    width:256px;
+    height:0;
+    background:white;
+    border-radius:6px;
+    padding:18px;
+    overflow:hidden;
+    transition:1s;
+    z-index:10; /* ABOVE ENVELOPE */
+}
+.envelope.open .letter{
+    height:280px;
+    top:-140px;
+}
+.letter p{
+    font-size:16px;
+    color:#444;
+    line-height:1.5;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    font-size:26px;
+    pointer-events:none;
+    animation:explode 1.4s ease-out forwards;
+}
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y)) scale(0);
+        opacity:0;
+    }
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    font-size:40px;
+    animation:rise 8s linear infinite;
+}
+@keyframes rise{
+    from{bottom:-50px;}
+    to{bottom:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<p>I miss you bangaram 💖</p>
+
+<button id="btn" onclick="nextMessage()">Click Me 💖</button>
+<div id="message"></div>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="wax">❤️</div>
+    <div class="open-text">Click here to open letter 💌</div>
+
+    <div class="letter">
+        <p>
+            Dear Bangaram ❤️<br><br>
+            From the moment you came into my life,<br>
+            everything felt warmer and brighter ✨<br><br>
+            On your birthday and every day,<br>
+            I just want to see you smile 😊<br><br>
+            Forever yours I miss you,I'm sorry , I LOVE YOUUUUUU 💕
+        </p>
+    </div>
+</div>
+
+<script>
+const crushName="Bangaram";
+const messages=[
+`🎂 Happy Birthday ${crushName}!`,
+`${crushName}, you make everything brighter ✨`,
+`Someone misses you a lot 💭`,
+`This is something special for you 💌`,
+`One last thing... I'm sorry....`
+];
+let index=0;
+
+function nextMessage(){
+    const msg=document.getElementById("message");
+    const btn=document.getElementById("btn");
+
+    btn.classList.add("hidden");
+    msg.classList.remove("show");
+
+    setTimeout(()=>{
+        msg.innerHTML=messages[index];
+        msg.classList.add("show");
+
+        if(index===messages.length-1){
+            setTimeout(()=>{
+                document.getElementById("envelope").style.display="block";
+                balloons();
+            },1000);
+        }else{
+            setTimeout(()=>btn.classList.remove("hidden"),800);
+        }
+        index++;
+    },200);
+}
+
+function openLetter(){
+    const env=document.getElementById("envelope");
+    if(env.classList.contains("open")) return;
+    env.classList.add("open");
+    hearts();
+}
+
+function hearts(){
+    for(let i=0;i<40;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left="50%";
+        h.style.top="50%";
+        h.style.setProperty("--x",(Math.random()-0.5)*600+"px");
+        h.style.setProperty("--y",(Math.random()-0.5)*600+"px");
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1400);
+    }
+}
+
+function balloons(){
+    for(let i=0;i<10;i++){
+        const b=document.createElement("div");
+        b.className="balloon";
+        b.innerHTML="🎈";
+        b.style.left=Math.random()*100+"%";
+        b.style.animationDuration=(6+Math.random()*4)+"s";
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),9000);
+    }
+}
+</script>
+
+</body>
+</html>
